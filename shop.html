@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 워크스테이션 — 퍼펙트정보통신 PFPC</title>
+<meta name="description" content="퍼펙트정보통신 AI 워크스테이션. 사용 인원과 작업에 맞춘 세 가지 표준 구성을 보고 견적을 요청하세요.">
+<meta name="theme-color" content="#0B0C0E">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;family=Space+Grotesk:wght@500;600&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#0B0C0E;color:#EDEEF0;font-family:'Noto Sans KR',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+a{color:#C9CDD3;text-decoration:none}a:hover{color:#FFFFFF}
+button,input,select,textarea{font:inherit}
+img{max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.hd{position:sticky;top:0;z-index:20;background:rgba(11,12,14,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #1C1F23}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.hd nav{display:flex;align-items:center;gap:22px;font-size:15px}
+.hd nav a{min-height:44px;display:inline-flex;align-items:center}
+.hd nav a.on{color:#FFFFFF}
+.cartbtn{padding:0 14px;border-radius:8px;border:1px solid #343840;color:#EDEEF0!important;gap:8px}
+.badge{min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:#B794FF;color:#0B0C0E;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+main{min-height:60vh}
+.sec{padding:64px 0 96px;display:flex;flex-direction:column;gap:32px}
+.eyebrow{margin:0;font-family:'Space Grotesk',sans-serif;font-size:14px;letter-spacing:.08em;color:#B794FF}
+h1{margin:0;font-size:40px;line-height:1.2;color:#FFFFFF;word-break:keep-all;letter-spacing:-.01em}
+h2{margin:0;font-size:24px;color:#FFFFFF;word-break:keep-all}
+.lead{margin:0;color:#A7ADB5;font-size:17px;max-width:640px;word-break:keep-all}
+.muted{color:#8A9099;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.card{border-radius:14px;background:#121418;border:1px solid #1F2227;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.card.feat{border:1.5px solid #B794FF}
+.card .body{padding:22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.tier{margin:0;font-size:13px;color:#B794FF}
+.card h3{margin:0;font-size:20px;color:#FFFFFF;word-break:keep-all}
+.row{display:flex;justify-content:space-between;gap:16px;font-size:14px}
+.row span:first-child{color:#8A9099;flex:none}
+.row span:last-child{color:#EDEEF0;text-align:right;word-break:keep-all;overflow-wrap:anywhere}
+.price{font-family:'Space Grotesk','Noto Sans KR',sans-serif;font-size:20px;font-weight:600;color:#FFFFFF}
+.price.ask{font-family:'Noto Sans KR',sans-serif;font-size:17px;font-weight:500;color:#D9CCFF}
+.tag{align-self:flex-start;padding:3px 10px;border-radius:999px;border:1px solid #2A2E35;font-size:12px;color:#C9CDD3}
+.tag.test{border-color:#7A5C1E;color:#FFD58A}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.btn{min-height:48px;padding:0 20px;border-radius:8px;border:1px solid #343840;background:transparent;color:#EDEEF0;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font-weight:500;text-align:center}
+.btn:hover{border-color:#B794FF;color:#FFFFFF}
+.btn.pri{background:#B794FF;border-color:#B794FF;color:#0B0C0E}
+.btn.pri:hover{background:#C9AEFF;color:#0B0C0E}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.btns .btn{flex:1 1 140px}
+.photo{aspect-ratio:16/10;background:#0F1114;border-bottom:1px solid #1C1F23;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo svg{width:46%;height:auto}
+.detail{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:start}
+.detail .photo{border:1px solid #1F2227;border-radius:14px}
+.panel{border-radius:14px;background:#121418;border:1px solid #1F2227;padding:24px;display:flex;flex-direction:column;gap:16px;min-width:0}
+table.spec{width:100%;border-collapse:collapse;font-size:15px}
+table.spec th,table.spec td{padding:12px 0;border-bottom:1px solid #23262B;text-align:left;vertical-align:top}
+table.spec th{color:#8A9099;font-weight:500;width:38%;padding-right:12px}
+table.spec td{color:#EDEEF0;word-break:keep-all;overflow-wrap:anywhere}
+table.spec tr:last-child th,table.spec tr:last-child td{border-bottom:none}
+.qty{display:inline-flex;align-items:center;border:1px solid #343840;border-radius:8px;overflow:hidden}
+.qty button{width:44px;height:44px;border:none;background:#15171B;color:#EDEEF0;font-size:18px;cursor:pointer}
+.qty output{min-width:44px;text-align:center;font-family:'Space Grotesk',sans-serif}
+.crumb{font-size:14px;color:#8A9099;display:flex;gap:8px;flex-wrap:wrap}
+.crumb a{color:#A7ADB5}
+.list{display:flex;flex-direction:column;gap:12px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 20px;align-items:center;padding:18px 20px;border-radius:14px;background:#121418;border:1px solid #1F2227}
+.item h3{margin:0;font-size:17px;color:#FFFFFF;word-break:keep-all}
+.item .ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.link{background:none;border:none;color:#A7ADB5;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 4px}
+.sum{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding-top:16px;border-top:1px solid #23262B}
+.note{padding:14px 16px;border:1px solid #4A3B73;background:#16121F;border-radius:10px;font-size:14px;color:#D9CCFF;word-break:keep-all}
+.note.warn{border-color:#7A5C1E;background:#1D170C;color:#FFD58A}
+.note.err{border-color:#7A2E3A;background:#1F1014;color:#FFB3BF}
+form.order{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+form.order label{display:flex;flex-direction:column;gap:8px;font-size:14px;color:#C9CDD3;min-width:0}
+form.order .full{grid-column:1/-1}
+form.order input[type=text],form.order input[type=tel],form.order textarea{width:100%;height:48px;padding:0 14px;border-radius:8px;border:1px solid #343840;background:#0B0C0E;color:#EDEEF0}
+form.order textarea{height:auto;padding:12px 14px;resize:vertical}
+form.order input:focus,form.order textarea:focus{outline:2px solid #B794FF;outline-offset:1px}
+.req{color:#B794FF}
+.chk{flex-direction:row!important;align-items:flex-start;gap:10px!important;font-size:13px!important;color:#A7ADB5!important;line-height:1.55}
+.chk input{width:18px;height:18px;margin-top:2px;accent-color:#B794FF;flex:none}
+.chk a{color:#B794FF;text-decoration:underline}
+.status{margin:0;font-size:14px;min-height:20px}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:start}
+.steps{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;color:#8A9099}
+.steps span{padding:4px 10px;border-radius:999px;border:1px solid #23262B}
+.steps span.on{border-color:#B794FF;color:#D9CCFF}
+#payment-method,#agreement{background:#FFFFFF;border-radius:12px;overflow:hidden;min-height:0}
+#payment-method:empty,#agreement:empty{display:none}
+.empty{padding:48px 20px;text-align:center;border:1px dashed #2A2E35;border-radius:14px;color:#A7ADB5}
+footer{border-top:1px solid #1C1F23}
+footer .wrap{padding-top:48px;padding-bottom:32px;display:flex;flex-direction:column;gap:28px}
+footer ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14px;color:#A7ADB5}
+footer h4{margin:0 0 12px;font-size:14px;color:#FFFFFF}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
+.fbot{padding-top:20px;border-top:1px solid #1C1F23;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:#8A9099}
+.fbot span{display:flex;gap:16px;flex-wrap:wrap}
+@media (max-width:860px){.detail,.two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:720px){
+.wrap{padding:0 20px}
+.hd nav{gap:10px}
+.hd nav .hide-m{display:none}
+.hd img{height:34px!important}
+.sec{padding:40px 0 72px;gap:24px}
+h1{font-size:30px}
+.lead{font-size:16px}
+.grid{grid-template-columns:minmax(0,1fr)}
+form.order{grid-template-columns:minmax(0,1fr)}
+.item{grid-template-columns:minmax(0,1fr)}
+.item .ctl{justify-content:space-between}
+}
+</style>
+</head>
+<body>
+
+<header class="hd">
+<div class="wrap">
+<a href="index.html" style="display:flex;align-items:center;min-height:44px"><img src="assets/logo.png" alt="PFPC 퍼펙트PC 홈" style="height:40px;width:auto;display:block"></a>
+<nav aria-label="쇼핑 메뉴">
+<a href="index.html" class="hide-m">홈</a>
+<a href="#/" class="on" id="navShop">AI 워크스테이션</a>
+<a href="#/cart" class="cartbtn" aria-label="장바구니">장바구니 <span class="badge" id="cartCount">0</span></a>
+</nav>
+</div>
+</header>
+
+<main id="app" class="wrap" aria-live="polite">
+<section class="sec"><p class="muted">상품 정보를 불러오는 중입니다…</p></section>
+</main>
+
+<footer>
+<div class="wrap">
+<div class="fgrid">
+<div><img src="assets/logo.png" alt="PFPC" style="height:32px;width:auto;display:block;margin-bottom:14px"><p style="margin:0;max-width:300px;font-size:14px;color:#A7ADB5">사내 AI 서버, AI 워크스테이션, GPU 임대, AI 콘텐츠 제작까지. 퍼펙트정보통신이 한 곳에서 준비합니다.</p></div>
+<div><h4>쇼핑 안내</h4><ul><li><a href="#/">AI 워크스테이션</a></li><li><a href="#/cart">장바구니</a></li><li><a href="refund.html">환불·교환 정책</a></li><li><a href="index.html#contact">도입 상담 신청</a></li></ul></div>
+<div><h4>회사 정보</h4><ul><li>상호: 퍼펙트정보통신 주식회사</li><li>대표: 김용래</li><li>사업자등록번호: 253-87-03316</li><!-- 통신판매업 신고 후 번호를 넣고 주석을 푸세요: <li>통신판매업 신고번호: [ ]</li> --><li>주소: 세종특별자치시 집현중앙1로 3, 422호(집현동, 세종글로벌창업지원센터)</li><li>전화: 044-903-1119 · 팩스: 070-4742-7236</li></ul></div>
+</div>
+<div class="fbot"><span>© 2026 퍼펙트정보통신. 모든 권리 보유.</span><span><a href="refund.html">환불·교환 정책</a><a href="privacy.html">개인정보처리방침</a></span></div>
+</div>
+</footer>
+
+<script>
+"use strict";
+/* ───────── 설정 ─────────
+ * TOSS_CLIENT_KEY : 토스페이먼츠 개발자센터 「주문서형, 결제창형 연동 키」의 테스트 클라이언트 키(test_gck_로 시작)만 넣으세요.
+ *                   이 페이지는 test_gck_ 로 시작하지 않는 키는 쓰지 않습니다(실제 키·비밀 키 사용 막음).
+ *                   비밀 키(test_gsk_ / live_gsk_)는 절대 이 파일에 넣지 마세요. 비밀 키는 접수 서버(worker) 환경 변수에만 둡니다.
+ * ORDER_ENDPOINT  : 접수 서버 주소 + /order  (예: https://<worker 주소>/order). 비어 있으면 주문은 「접수 기능 연결 전」으로 안내만 합니다.
+ */
+const TOSS_CLIENT_KEY = "";
+const ORDER_ENDPOINT = "";
+const TOSS_SDK = "https://js.tosspayments.com/v2/standard";
+const CART_KEY = "pfpc_cart_v1", DRAFT_KEY = "pfpc_order_draft_v1", TEST_KEY = "pfpc_paytest";
+const PHONE = "044-903-1119";
+
+const $app = document.getElementById("app");
+let PRODUCTS = [];
+let memStore = {};
+
+/* 브라우저 저장소: 막혀 있어도 페이지가 동작하도록 */
+const store = {
+  get(area, k) { try { const v = window[area].getItem(k); return v === null ? (memStore[area + k] ?? null) : v; } catch (e) { return memStore[area + k] ?? null; } },
+  set(area, k, v) { memStore[area + k] = v; try { window[area].setItem(k, v); } catch (e) {} },
+  del(area, k) { delete memStore[area + k]; try { window[area].removeItem(k); } catch (e) {} }
+};
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const won = n => n.toLocaleString("ko-KR") + "원";
+const priceHtml = p => p.price == null ? '<span class="price ask">가격 문의</span>' : '<span class="price">' + won(p.price) + '</span>';
+const stockText = p => p.stock == null ? "재고 문의" : (p.stock > 0 ? "재고 " + p.stock + "대" : "품절");
+const testMode = () => store.get("sessionStorage", TEST_KEY) === "1";
+
+/* 시험용 상품은 ?paytest=1 일 때만 보임 */
+(function () {
+  const q = new URLSearchParams(location.search);
+  if (q.get("paytest") === "1") store.set("sessionStorage", TEST_KEY, "1");
+  if (q.get("paytest") === "0") store.del("sessionStorage", TEST_KEY);
+})();
+const visible = () => PRODUCTS.filter(p => !p.test || testMode());
+const byId = id => visible().find(p => p.id === id);
+
+/* 상품 불러오기 (http 서버에서는 fetch, 파일로 열면 XHR로 한 번 더 시도) */
+function loadJSON(url) {
+  return fetch(url, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .catch(() => new Promise((res, rej) => {
+      const x = new XMLHttpRequest(); x.open("GET", url);
+      x.onload = () => { try { res(JSON.parse(x.responseText)); } catch (e) { rej(e); } };
+      x.onerror = rej; x.send();
+    }));
+}
+
+/* 장바구니 */
+function getCart() {
+  try { const c = JSON.parse(store.get("localStorage", CART_KEY) || "[]"); return Array.isArray(c) ? c.filter(i => byId(i.id) && i.qty > 0) : []; } catch (e) { return []; }
+}
+function setCart(c) { store.set("localStorage", CART_KEY, JSON.stringify(c)); updateBadge(); }
+function addToCart(id, qty) {
+  const p = byId(id); if (!p) return;
+  const c = getCart(), it = c.find(i => i.id === id);
+  const max = p.stock == null ? 99 : p.stock;
+  if (it) it.qty = Math.min(max, it.qty + qty); else c.push({ id, qty: Math.min(max, qty) });
+  setCart(c);
+}
+function updateBadge() { document.getElementById("cartCount").textContent = getCart().reduce((a, i) => a + i.qty, 0); }
+function cartSummary(c) {
+  const lines = c.map(i => ({ p: byId(i.id), qty: i.qty }));
+  const quote = lines.some(l => l.p.price == null);
+  const total = quote ? null : lines.reduce((a, l) => a + l.p.price * l.qty, 0);
+  return { lines, quote, total };
+}
+
+const photo = p => '<div class="photo">' + (p.photo
+  ? '<img src="' + esc(p.photo) + '" alt="' + esc(p.name) + ' 사진" loading="lazy">'
+  : '<svg viewBox="0 0 120 90" role="img" aria-label="사진 준비 중"><rect x="34" y="10" width="52" height="64" rx="4" fill="#15171B" stroke="#3A3F48"/><path d="M42 22h36M42 30h36" stroke="#B794FF" stroke-width="2" stroke-linecap="round"/><circle cx="60" cy="52" r="10" fill="none" stroke="#B794FF" stroke-width="2"/><text x="60" y="86" text-anchor="middle" font-size="9" fill="#8A9099" font-family="Noto Sans KR, sans-serif">사진 준비 중</text></svg>') + '</div>';
+
+function steps(n) {
+  const s = ["장바구니", "주문서", "결제·접수", "완료"];
+  return '<div class="steps" aria-label="주문 단계">' + s.map((t, i) => '<span class="' + (i === n ? "on" : "") + '">' + (i + 1) + ". " + t + "</span>").join("") + "</div>";
+}
+
+/* ───────── 화면 ───────── */
+function viewList() {
+  const items = visible();
+  $app.innerHTML = '<section class="sec">' +
+    '<div style="display:flex;flex-direction:column;gap:12px"><p class="eyebrow">PERFECT AI WORKSTATION</p><h1>AI 워크스테이션</h1>' +
+    '<p class="lead">사용 인원과 작업 종류에 맞춘 세 가지 표준 구성입니다. 가격이 정해지지 않은 상품은 장바구니에 담아 견적을 요청해 주세요.</p></div>' +
+    (testMode() ? '<p class="note warn">결제 시험 모드입니다. 「[시험용]」 상품은 토스페이먼츠 테스트 결제 확인용이며 실제 판매하지 않습니다. 끄려면 주소 끝에 ?paytest=0 을 붙이세요.</p>' : "") +
+    '<div class="grid">' + items.map(p =>
+      '<article class="card' + (p.featured ? " feat" : "") + '">' + photo(p) + '<div class="body">' +
+      (p.test ? '<span class="tag test">결제 시험 전용</span>' : "") +
+      '<p class="tier">' + esc(p.tier) + '</p><h3>' + esc(p.name) + '</h3>' +
+      p.specs.slice(0, 3).map(s => '<div class="row"><span>' + esc(s.label) + '</span><span>' + esc(s.value) + '</span></div>').join("") +
+      '<div class="row" style="align-items:baseline"><span>가격</span>' + priceHtml(p) + '</div>' +
+      '<div class="btns"><a class="btn" href="#/p/' + encodeURIComponent(p.id) + '">자세히 보기</a>' +
+      '<button class="btn pri" data-add="' + esc(p.id) + '"' + (p.stock === 0 ? " disabled" : "") + '>' + (p.stock === 0 ? "품절" : "장바구니 담기") + '</button></div>' +
+      '</div></article>').join("") + '</div>' +
+    '<p class="muted">사양은 첫 페이지 「추천 사양」 표와 같습니다. 세부 부품 구성은 상담 때 용도에 맞춰 정합니다.</p></section>';
+  $app.querySelectorAll("[data-add]").forEach(b => b.onclick = () => {
+    addToCart(b.dataset.add, 1);
+    b.textContent = "담았습니다 ✓";
+    setTimeout(() => { if (b.isConnected) b.textContent = "장바구니 담기"; }, 1500);
+  });
+}
+
+function viewDetail(id) {
+  const p = byId(id);
+  if (!p) { $app.innerHTML = '<section class="sec"><div class="empty">찾는 상품이 없습니다. <a href="#/" style="color:#B794FF">목록으로</a></div></section>'; return; }
+  const max = p.stock == null ? 99 : p.stock;
+  $app.innerHTML = '<section class="sec"><nav class="crumb" aria-label="위치"><a href="#/">AI 워크스테이션</a><span>›</span><span>' + esc(p.tier) + '</span></nav>' +
+    '<div class="detail">' + photo(p) +
+    '<div class="panel">' + (p.test ? '<span class="tag test">결제 시험 전용</span>' : "") +
+    '<p class="tier">' + esc(p.tier) + '</p><h1 style="font-size:28px">' + esc(p.name) + '</h1>' +
+    '<p style="margin:0;color:#A7ADB5;word-break:keep-all">' + esc(p.summary) + '</p>' +
+    '<table class="spec"><tbody>' + p.specs.map(s => '<tr><th scope="row">' + esc(s.label) + '</th><td>' + esc(s.value) + '</td></tr>').join("") +
+    '<tr><th scope="row">재고</th><td>' + stockText(p) + '</td></tr></tbody></table>' +
+    '<div class="sum"><span class="muted" style="font-size:14px">가격</span>' + priceHtml(p) + '</div>' +
+    (p.price == null ? '<p class="note">가격이 정해지지 않은 상품입니다. 장바구니에 담아 주문서를 내시면 결제 대신 「견적 요청」으로 접수되고, 담당자가 견적을 보내 드립니다.</p>' : "") +
+    '<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span class="muted" style="font-size:14px">수량</span>' +
+    '<div class="qty"><button type="button" data-q="-1" aria-label="수량 줄이기">−</button><output id="q">1</output><button type="button" data-q="1" aria-label="수량 늘리기">+</button></div></div>' +
+    '<div class="btns"><button class="btn pri" id="addBtn"' + (p.stock === 0 ? " disabled" : "") + '>' + (p.stock === 0 ? "품절" : "장바구니 담기") + '</button>' +
+    '<a class="btn" href="index.html#contact">이 사양으로 상담</a></div>' +
+    '<p class="status" id="addMsg" role="status"></p></div></div></section>';
+  let q = 1; const out = document.getElementById("q");
+  $app.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { q = Math.max(1, Math.min(max, q + +b.dataset.q)); out.textContent = q; });
+  const addBtn = document.getElementById("addBtn");
+  if (p.stock !== 0) addBtn.onclick = () => {
+    addToCart(p.id, q);
+    document.getElementById("addMsg").innerHTML = '<span style="color:#B794FF">장바구니에 담았습니다.</span> <a href="#/cart" style="color:#D9CCFF;text-decoration:underline">장바구니 보기</a>';
+  };
+}
+
+function viewCart() {
+  const c = getCart();
+  if (!c.length) { $app.innerHTML = '<section class="sec"><h1>장바구니</h1>' + steps(0) + '<div class="empty">장바구니가 비어 있습니다.<br><br><a class="btn pri" href="#/">상품 보러 가기</a></div></section>'; return; }
+  const s = cartSummary(c);
+  $app.innerHTML = '<section class="sec"><h1>장바구니</h1>' + steps(0) +
+    '<div class="list">' + s.lines.map(l => {
+      const max = l.p.stock == null ? 99 : l.p.stock;
+      return '<div class="item"><div style="min-width:0;display:flex;flex-direction:column;gap:4px"><p class="tier">' + esc(l.p.tier) + '</p><h3>' + esc(l.p.name) + '</h3>' +
+        '<span class="muted">' + esc(l.p.specs[0].value) + ' · ' + (l.p.price == null ? "가격 문의" : won(l.p.price) + " × " + l.qty) + '</span></div>' +
+        '<div class="ctl"><div class="qty"><button type="button" data-id="' + esc(l.p.id) + '" data-d="-1" aria-label="수량 줄이기">−</button><output>' + l.qty + '</output>' +
+        '<button type="button" data-id="' + esc(l.p.id) + '" data-d="1" data-max="' + max + '" aria-label="수량 늘리기">+</button></div>' +
+        '<button class="link" data-rm="' + esc(l.p.id) + '">빼기</button></div></div>';
+    }).join("") + '</div>' +
+    '<div class="panel"><div class="sum" style="border:none;padding:0"><span>합계</span>' + (s.quote ? '<span class="price ask">견적 후 안내</span>' : '<span class="price">' + won(s.total) + '</span>') + '</div>' +
+    (s.quote ? '<p class="note">가격이 정해지지 않은 상품이 있어, 이번 주문은 결제 없이 「견적 요청」으로 접수됩니다.</p>' : "") +
+    '<div class="btns"><a class="btn" href="#/">계속 둘러보기</a><a class="btn pri" href="#/checkout">' + (s.quote ? "견적 요청서 작성" : "주문서 작성") + '</a></div></div></section>';
+  $app.querySelectorAll("[data-d]").forEach(b => b.onclick = () => {
+    const c2 = getCart(), it = c2.find(i => i.id === b.dataset.id); if (!it) return;
+    it.qty = Math.max(1, Math.min(+(b.dataset.max || 99), it.qty + +b.dataset.d)); setCart(c2); viewCart();
+  });
+  $app.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { setCart(getCart().filter(i => i.id !== b.dataset.rm)); viewCart(); });
+}
+
+function viewCheckout() {
+  const c = getCart();
+  if (!c.length) { location.hash = "#/cart"; return; }
+  const s = cartSummary(c);
+  let d = {}; try { d = JSON.parse(store.get("sessionStorage", DRAFT_KEY) || "{}").buyer || {}; } catch (e) {}
+  $app.innerHTML = '<section class="sec"><h1>' + (s.quote ? "견적 요청서" : "주문서") + '</h1>' + steps(1) +
+    '<div class="two"><form class="order" id="orderForm" novalidate>' +
+    '<label>이름 <span class="req">*</span><input type="text" name="name" autocomplete="name" maxlength="50" value="' + esc(d.name) + '"></label>' +
+    '<label>연락처 <span class="req">*</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="휴대폰 번호" value="' + esc(d.phone) + '"></label>' +
+    '<label class="full">주소 <span class="req">*</span><input type="text" name="address" autocomplete="street-address" maxlength="200" placeholder="설치·배송받을 주소" value="' + esc(d.address) + '"></label>' +
+    '<label class="full">요청사항<textarea name="memo" rows="4" maxlength="1000" placeholder="용도, 희망 설치일, 세금계산서 필요 여부 등">' + esc(d.memo) + '</textarea></label>' +
+    '<label class="full chk"><input type="checkbox" name="agreePrivacy"><span>[필수] 주문 처리·배송·설치 연락을 위한 개인정보(이름, 연락처, 주소, 요청사항) 수집·이용에 동의합니다. 수집한 정보는 주문 처리 목적으로만 쓰며 1년 뒤 파기합니다(법령에 따라 보관해야 하는 거래 기록은 그 기간 동안 보관). <a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></span></label>' +
+    '<label class="full chk"><input type="checkbox" name="agreeTerms"><span>[필수] 주문 상품의 사양·가격과 <a href="refund.html" target="_blank" rel="noopener">환불·교환 정책</a>을 확인했습니다.</span></label>' +
+    '<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">' +
+    '<div class="full btns"><a class="btn" href="#/cart">장바구니로</a><button type="submit" class="btn pri" id="submitBtn">' + (s.quote ? "견적 요청 보내기" : "결제 단계로") + '</button></div>' +
+    '<p class="status full" id="formMsg" role="status"></p></form>' +
+    '<aside class="panel"><h2 style="font-size:18px">주문 상품</h2>' + s.lines.map(l => '<div class="row"><span style="color:#EDEEF0">' + esc(l.p.name) + ' × ' + l.qty + '</span><span>' + (l.p.price == null ? "가격 문의" : won(l.p.price * l.qty)) + '</span></div>').join("") +
+    '<div class="sum"><span>합계</span>' + (s.quote ? '<span class="price ask">견적 후 안내</span>' : '<span class="price">' + won(s.total) + '</span>') + '</div></aside></div></section>';
+
+  const f = document.getElementById("orderForm"), msg = document.getElementById("formMsg");
+  const bad = (t, el) => { msg.style.color = "#FF8A8A"; msg.textContent = t; if (el) el.focus(); };
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const v = Object.fromEntries(new FormData(f));
+    if (v.website) return;
+    const phone = (v.phone || "").replace(/\D/g, "");
+    if (!v.name.trim()) return bad("이름을 입력해 주세요.", f.name);
+    if (phone.length < 9 || phone.length > 11) return bad("연락처를 숫자 9~11자리로 입력해 주세요.", f.phone);
+    if (!v.address.trim()) return bad("주소를 입력해 주세요.", f.address);
+    if (!f.agreePrivacy.checked) return bad("개인정보 수집·이용에 동의해 주세요.");
+    if (!f.agreeTerms.checked) return bad("상품 정보와 환불·교환 정책 확인에 동의해 주세요.");
+    const buyer = { name: v.name.trim(), phone, address: v.address.trim(), memo: (v.memo || "").trim() };
+    const orderId = makeOrderId();
+    const draft = { orderId, buyer, items: c.map(i => ({ id: i.id, qty: i.qty })), amount: s.total, quote: s.quote, agreedAt: new Date().toISOString() };
+    store.set("sessionStorage", DRAFT_KEY, JSON.stringify(draft));
+    if (!s.quote) { location.hash = "#/pay"; return; }
+    // 견적 요청 접수
+    if (!ORDER_ENDPOINT) {
+      console.info("[개발 안내] ORDER_ENDPOINT가 비어 있어 견적 요청을 보내지 않았습니다. 접수 서버 주소 + /order 를 넣으세요.");
+      msg.style.color = "#C9CDD3"; msg.textContent = "온라인 견적 접수 준비 중입니다. " + PHONE + "로 문의해 주세요."; return;
+    }
+    const btn = document.getElementById("submitBtn"); btn.disabled = true; msg.style.color = "#C9CDD3"; msg.textContent = "보내는 중입니다…";
+    try {
+      const r = await fetch(ORDER_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: "quote", orderId, buyer, items: draft.items, agreedAt: draft.agreedAt, website: "" }) });
+      if (!r.ok) throw new Error(r.status);
+      setCart([]); store.del("sessionStorage", DRAFT_KEY);
+      viewDone("견적 요청이 접수되었습니다", "접수 번호 " + orderId + ". 확인 후 담당자가 연락드리겠습니다.");
+    } catch (err) { bad("전송에 실패했습니다. 잠시 후 다시 시도하시거나 " + PHONE + "로 연락해 주세요."); }
+    finally { btn.disabled = false; }
+  };
+}
+
+function makeOrderId() {
+  const t = new Date(), p = n => String(n).padStart(2, "0");
+  let r = ""; try { r = crypto.getRandomValues(new Uint32Array(2)).join("").slice(0, 10); } catch (e) { r = String(Math.random()).slice(2, 12); }
+  return "PF" + t.getFullYear() + p(t.getMonth() + 1) + p(t.getDate()) + "-" + r;   // 영문·숫자·- 만, 6~64자
+}
+
+function loadToss() {
+  if (window.TossPayments) return Promise.resolve();
+  return new Promise((res, rej) => { const s = document.createElement("script"); s.src = TOSS_SDK; s.onload = res; s.onerror = () => rej(new Error("SDK")); document.head.appendChild(s); });
+}
+
+async function viewPay() {
+  let d; try { d = JSON.parse(store.get("sessionStorage", DRAFT_KEY) || "null"); } catch (e) { d = null; }
+  if (!d || d.quote || !d.items || !d.items.length) { location.hash = "#/checkout"; return; }
+  // 금액은 상품 파일 기준으로 다시 계산 (주문서 이후 바뀐 경우 대비)
+  const lines = d.items.map(i => ({ p: byId(i.id), qty: i.qty }));
+  if (lines.some(l => !l.p || l.p.price == null)) { location.hash = "#/cart"; return; }
+  d.amount = lines.reduce((a, l) => a + l.p.price * l.qty, 0);
+  store.set("sessionStorage", DRAFT_KEY, JSON.stringify(d));
+  const orderName = (lines[0].p.name + (lines.length > 1 ? " 외 " + (lines.length - 1) + "건" : "")).slice(0, 100);
+
+  const keyReady = /^test_gck_[A-Za-z0-9]+$/.test(TOSS_CLIENT_KEY);
+  $app.innerHTML = '<section class="sec"><h1>결제</h1>' + steps(2) +
+    (keyReady ? '<p class="note warn"><b>테스트 모드</b> · 토스페이먼츠 테스트 키로만 동작하며 실제 돈이 나가지 않습니다.</p>' : "") +
+    '<div class="two"><div style="display:flex;flex-direction:column;gap:16px;min-width:0"><div id="payment-method"></div><div id="agreement"></div><p class="status" id="payMsg" role="status"></p>' +
+    '<div class="btns"><a class="btn" href="#/checkout">주문서로</a><button class="btn pri" id="payBtn" disabled>' + won(d.amount) + ' 결제하기</button></div></div>' +
+    '<aside class="panel"><h2 style="font-size:18px">주문 확인</h2><div class="row"><span>주문 번호</span><span>' + esc(d.orderId) + '</span></div>' +
+    lines.map(l => '<div class="row"><span style="color:#EDEEF0">' + esc(l.p.name) + ' × ' + l.qty + '</span><span>' + won(l.p.price * l.qty) + '</span></div>').join("") +
+    '<div class="row"><span>받는 분</span><span>' + esc(d.buyer.name) + '</span></div>' +
+    '<div class="sum"><span>결제 금액</span><span class="price">' + won(d.amount) + '</span></div></aside></div></section>';
+  const msg = document.getElementById("payMsg"), btn = document.getElementById("payBtn");
+  const say = (t, cls) => { msg.innerHTML = '<span class="' + (cls || "") + '">' + t + "</span>"; };
+
+  if (!keyReady) {
+    // 개발 안내: 토스페이먼츠 개발자센터의 테스트 클라이언트 키(test_gck_로 시작)를 위 TOSS_CLIENT_KEY에 넣으면 결제 화면이 나옵니다.
+    console.info("[개발 안내] TOSS_CLIENT_KEY가 비어 있거나 test_gck_ 키가 아니어서 결제 화면을 띄우지 않았습니다.");
+    say('<span class="note" style="display:block">온라인 결제 준비 중입니다. ' + PHONE + '로 주문해 주세요.</span>');
+    return;
+  }
+  try {
+    await loadToss();
+    const widgets = TossPayments(TOSS_CLIENT_KEY).widgets({ customerKey: TossPayments.ANONYMOUS });
+    await widgets.setAmount({ currency: "KRW", value: d.amount });
+    await Promise.all([
+      widgets.renderPaymentMethods({ selector: "#payment-method", variantKey: "DEFAULT" }),
+      widgets.renderAgreement({ selector: "#agreement", variantKey: "AGREEMENT" })
+    ]);
+    btn.disabled = false;
+    btn.onclick = async () => {
+      btn.disabled = true; say("결제창을 여는 중입니다…");
+      try {
+        // 결제 전에 주문 번호와 금액을 접수 서버에 임시 저장 (승인 때 금액 대조용)
+        if (ORDER_ENDPOINT) {
+          const r = await fetch(ORDER_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: "prepare", orderId: d.orderId, items: d.items, amount: d.amount, buyer: d.buyer, agreedAt: d.agreedAt }) });
+          if (!r.ok) throw new Error("prepare " + r.status);
+        }
+        const base = location.origin + location.pathname;
+        await widgets.requestPayment({
+          orderId: d.orderId,
+          orderName,
+          successUrl: base + "?pay=success",
+          failUrl: base + "?pay=fail",
+          customerName: d.buyer.name.slice(0, 100),
+          customerMobilePhone: d.buyer.phone
+        });
+      } catch (err) {
+        btn.disabled = false;
+        say("결제를 시작하지 못했습니다" + (err && err.code ? " (" + esc(err.code) + ")" : "") + ". 다시 시도해 주세요.", "");
+      }
+    };
+  } catch (err) {
+    say('<span class="note err" style="display:block">결제 화면을 불러오지 못했습니다' + (err && err.code ? " (" + esc(err.code) + ")" : "") + '. 잠시 후 다시 시도하시거나 ' + PHONE + '로 연락해 주세요.</span>');
+  }
+}
+
+/* 토스 결제 후 돌아온 화면: ?pay=success&paymentKey=…&orderId=…&amount=…  /  ?pay=fail&code=…&message=… */
+async function viewPayResult(q) {
+  history.replaceState(null, "", location.pathname + "#/result");
+  let d; try { d = JSON.parse(store.get("sessionStorage", DRAFT_KEY) || "null"); } catch (e) { d = null; }
+  if (q.get("pay") === "fail") {
+    viewDone("결제가 완료되지 않았습니다", (q.get("message") || "결제가 취소되었거나 실패했습니다.") + (q.get("code") ? " (" + q.get("code") + ")" : ""), true);
+    return;
+  }
+  const paymentKey = q.get("paymentKey"), orderId = q.get("orderId"), amount = Number(q.get("amount"));
+  if (!d || d.orderId !== orderId || d.amount !== amount) {
+    viewDone("결제 금액을 확인할 수 없습니다", "주문 정보와 결제 금액이 맞지 않아 승인하지 않았습니다. " + PHONE + "로 연락해 주세요.", true);
+    return;
+  }
+  if (!ORDER_ENDPOINT) {
+    console.info("[개발 안내] 테스트 결제 인증 완료. ORDER_ENDPOINT가 비어 있어 결제 승인(confirm) 단계는 진행하지 않았습니다. orderId=" + orderId + " amount=" + amount);
+    viewDone("주문이 아직 확정되지 않았습니다", "온라인 결제 준비 중입니다. " + PHONE + "로 주문해 주세요.", true);
+    return;
+  }
+  $app.innerHTML = '<section class="sec"><h1>결제 승인 중…</h1>' + steps(2) + '<p class="muted">잠시만 기다려 주세요.</p></section>';
+  try {
+    const r = await fetch(ORDER_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: "confirm", paymentKey, orderId, amount, items: d.items }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.ok) throw new Error(j.message || r.status);
+    setCart([]); store.del("sessionStorage", DRAFT_KEY);
+    viewDone("결제가 완료되었습니다", "주문 번호 " + orderId + " · " + won(amount) + ". 확인 후 담당자가 설치 일정을 연락드립니다.");
+  } catch (err) {
+    viewDone("결제 승인에 실패했습니다", "결제가 승인되지 않았습니다. " + PHONE + "로 연락해 주세요.", true);
+  }
+}
+
+function viewDone(title, text, isErr) {
+  $app.innerHTML = '<section class="sec"><h1>' + esc(title) + '</h1>' + steps(3) +
+    '<p class="note' + (isErr ? " err" : "") + '">' + esc(text) + '</p><div class="btns" style="max-width:420px"><a class="btn" href="#/">상품 목록</a><a class="btn pri" href="index.html">홈으로</a></div></section>';
+}
+
+/* ───────── 길 찾기 ───────── */
+function route() {
+  updateBadge();
+  const h = location.hash.replace(/^#/, "") || "/";
+  window.scrollTo(0, 0);
+  if (h.startsWith("/p/")) return viewDetail(decodeURIComponent(h.slice(3)));
+  if (h === "/cart") return viewCart();
+  if (h === "/checkout") return viewCheckout();
+  if (h === "/pay") return viewPay();
+  if (h === "/result") return viewDone("주문 안내", "결제 결과는 한 번만 표시됩니다. 궁금한 점은 " + PHONE + "로 연락해 주세요.");
+  return viewList();
+}
+
+loadJSON("assets/products.json").then(j => {
+  PRODUCTS = Array.isArray(j.products) ? j.products : [];
+  const q = new URLSearchParams(location.search);
+  window.addEventListener("hashchange", route);
+  if (q.get("pay")) { updateBadge(); return viewPayResult(q); }
+  route();
+}).catch(() => {
+  $app.innerHTML = '<section class="sec"><div class="empty">상품 정보를 불러오지 못했습니다. 잠시 후 다시 열어 주세요. 문의 ' + PHONE + '</div></section>';
+});
+</script>
+</body>
+</html>
